@@ -5,6 +5,8 @@ use crate::widgets::battery::Battery;
 use crate::widgets::battery::BatteryConfig;
 use crate::widgets::cpu::Cpu;
 use crate::widgets::cpu::CpuConfig;
+use crate::widgets::gpu::Gpu;
+use crate::widgets::gpu::GpuConfig;
 use crate::widgets::date::Date;
 use crate::widgets::date::DateConfig;
 use crate::widgets::keyboard::Keyboard;
@@ -49,6 +51,9 @@ pub enum WidgetConfig {
     /// CPU widget configuration
     #[cfg_attr(feature = "schemars", schemars(title = "Cpu"))]
     Cpu(CpuConfig),
+    /// GPU widget configuration
+    #[cfg_attr(feature = "schemars", schemars(title = "Gpu"))]
+    Gpu(GpuConfig),
     /// Date widget configuration
     #[cfg_attr(feature = "schemars", schemars(title = "Date"))]
     Date(DateConfig),
@@ -88,6 +93,7 @@ impl WidgetConfig {
             WidgetConfig::Applications(config) => Box::new(Applications::from(config)),
             WidgetConfig::Battery(config) => Box::new(Battery::from(*config)),
             WidgetConfig::Cpu(config) => Box::new(Cpu::from(*config)),
+            WidgetConfig::Gpu(config) => Box::new(Gpu::from(*config)),
             WidgetConfig::Date(config) => Box::new(Date::from(config.clone())),
             WidgetConfig::Keyboard(config) => Box::new(Keyboard::from(*config)),
             WidgetConfig::Komorebi(config) => Box::new(Komorebi::from(config)),
@@ -107,6 +113,7 @@ impl WidgetConfig {
             WidgetConfig::Applications(config) => config.enable,
             WidgetConfig::Battery(config) => config.enable,
             WidgetConfig::Cpu(config) => config.enable,
+            WidgetConfig::Gpu(config) => config.enable,
             WidgetConfig::Date(config) => config.enable,
             WidgetConfig::Keyboard(config) => config.enable,
             WidgetConfig::Komorebi(config) => {

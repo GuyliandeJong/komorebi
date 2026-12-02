@@ -12,6 +12,7 @@ use std::sync::RwLock;
 pub mod applications;
 pub mod battery;
 pub mod cpu;
+pub mod gpu;
 pub mod date;
 pub mod keyboard;
 pub mod komorebi;
