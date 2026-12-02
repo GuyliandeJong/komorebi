@@ -328,23 +328,12 @@ impl Komorebi {
             return;
         };
         config.apply_on_widget(false, ui, |ui| {
-            let (len, focused_idx) = (container.windows.len(), container.focused_window_idx);
-
-            for (idx, window) in container.windows.iter().enumerate() {
-                let selected = idx == focused_idx && len != 1;
-                let text_color = if selected {
-                    ctx.style().visuals.selection.stroke.color
-                } else {
-                    ui.style().visuals.text_color()
-                };
-
-                let response = SelectableFrame::new(selected).show(ui, |ui| {
-                    (bar.renderer)(bar, ctx, ui, window, text_color, idx == focused_idx)
-                });
-
-                if response.clicked() && !selected {
-                    let _ = Self::send_with_mouse_follow_off(monitor_info, FocusStackWindow(idx));
-                }
+            // Only the focused window of a stack is shown (the stock widget lists every stacked window).
+            let focused_idx = container.focused_window_idx;
+            if let Some(window) = container.windows.get(focused_idx) {
+                let text_color = ui.style().visuals.text_color();
+                SelectableFrame::new(false)
+                    .show(ui, |ui| (bar.renderer)(bar, ctx, ui, window, text_color, true));
             }
         });
     }
