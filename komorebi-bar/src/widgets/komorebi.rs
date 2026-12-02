@@ -324,7 +324,7 @@ impl Komorebi {
             return;
         };
         let monitor_info = &*self.monitor_info.borrow();
-        let Some(container) = monitor_info.focused_container() else {
+        let Some(container) = monitor_info.global_focused_container.as_ref() else {
             return;
         };
         config.apply_on_widget(false, ui, |ui| {
@@ -769,6 +769,9 @@ pub struct MonitorInfo {
     pub focused_workspace_idx: Option<usize>,
     pub show_all_icons: bool,
     pub hide_empty_workspaces: bool,
+    /// Focused container of the monitor that currently has focus (any monitor, not only this
+    /// bar's), so the focused container widget follows focus across monitors.
+    pub global_focused_container: Option<ContainerInfo>,
 }
 
 impl Default for MonitorInfo {
@@ -783,6 +786,7 @@ impl Default for MonitorInfo {
             focused_workspace_idx: None,
             show_all_icons: false,
             hide_empty_workspaces: false,
+            global_focused_container: None,
         }
     }
 }
@@ -823,6 +827,12 @@ impl MonitorInfo {
             _ => return,
         };
         self.mouse_follows_focus = state.mouse_follows_focus;
+
+        self.global_focused_container = state
+            .monitors
+            .focused()
+            .and_then(|m| m.workspaces().get(m.focused_workspace_idx()))
+            .and_then(ContainerInfo::from_focused_container);
 
         let monitor = &state.monitors.elements()[self.monitor_index];
         self.work_area_offset = monitor.work_area_offset;
