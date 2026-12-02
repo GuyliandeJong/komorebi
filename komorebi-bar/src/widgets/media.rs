@@ -26,6 +26,8 @@ pub struct MediaConfig {
     pub enable: bool,
     /// Display format of the media widget (defaults to IconAndText)
     pub display: Option<MediaDisplayFormat>,
+    /// Maximum label width in pixels (defaults to the bar-wide `max_label_width`)
+    pub max_label_width: Option<f32>,
 }
 
 impl From<MediaConfig> for Media {
@@ -33,6 +35,7 @@ impl From<MediaConfig> for Media {
         Self::new(
             value.enable,
             value.display.unwrap_or(MediaDisplayFormat::IconAndText),
+            value.max_label_width,
         )
     }
 }
@@ -41,14 +44,16 @@ impl From<MediaConfig> for Media {
 pub struct Media {
     pub enable: bool,
     pub display: MediaDisplayFormat,
+    pub max_label_width: Option<f32>,
     pub session_manager: GlobalSystemMediaTransportControlsSessionManager,
 }
 
 impl Media {
-    pub fn new(enable: bool, display: MediaDisplayFormat) -> Self {
+    pub fn new(enable: bool, display: MediaDisplayFormat, max_label_width: Option<f32>) -> Self {
         Self {
             enable,
             display,
+            max_label_width,
             session_manager: GlobalSystemMediaTransportControlsSessionManager::RequestAsync()
                 .unwrap()
                 .join()
@@ -236,7 +241,7 @@ impl BarWidget for Media {
 
                             custom_ui.add_sized_left_to_right(
                                 Vec2::new(
-                                    MAX_LABEL_WIDTH.load(Ordering::SeqCst) as f32,
+                                    self.max_label_width.unwrap_or(MAX_LABEL_WIDTH.load(Ordering::SeqCst) as f32),
                                     available_height,
                                 ),
                                 Label::new(layout_job.clone()).selectable(false).truncate(),
