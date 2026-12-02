@@ -356,24 +356,8 @@ impl Network {
 
     fn to_pretty_bytes(input_in_bytes: u64, timespan_in_s: u64) -> (u64, String) {
         let input = input_in_bytes as f32 / timespan_in_s as f32;
-        let mut magnitude = input.log(1024f32) as u32;
-
-        // let the base unit be KiB
-        if magnitude < 1 {
-            magnitude = 1;
-        }
-
-        let base: Option<DataUnit> = num::FromPrimitive::from_u32(magnitude);
-        let result = input / ((1u64) << (magnitude * 10)) as f32;
-
-        (
-            input as u64,
-            match base {
-                Some(DataUnit::B) => format!("{result:.1} B"),
-                Some(unit) => format!("{result:.1} {unit}iB"),
-                None => String::from("Unknown data unit"),
-            },
-        )
+        // always MB (1024*1024 bytes), per user preference
+        (input as u64, format!("{:.2} MB", input / (1024.0 * 1024.0)))
     }
 
     fn show_frame<R>(

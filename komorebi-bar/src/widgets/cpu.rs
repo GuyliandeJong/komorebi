@@ -29,6 +29,8 @@ pub struct CpuConfig {
     pub label_prefix: Option<LabelPrefix>,
     /// Select when the current percentage is over this value [[1-100]]
     pub auto_select_over: Option<u8>,
+    /// Show the CPU temperature (needs HWiNFO running with Shared Memory Support enabled)
+    pub show_temperature: Option<bool>,
 }
 
 impl From<CpuConfig> for Cpu {
@@ -43,6 +45,7 @@ impl From<CpuConfig> for Cpu {
             data_refresh_interval,
             label_prefix: value.label_prefix.unwrap_or(LabelPrefix::IconAndText),
             auto_select_over: value.auto_select_over.map(|o| o.clamp(1, 100)),
+            show_temperature: value.show_temperature.unwrap_or(false),
             last_updated: Instant::now()
                 .checked_sub(Duration::from_secs(data_refresh_interval))
                 .unwrap(),
@@ -62,6 +65,7 @@ pub struct Cpu {
     data_refresh_interval: u64,
     label_prefix: LabelPrefix,
     auto_select_over: Option<u8>,
+    show_temperature: bool,
     last_updated: Instant,
 }
 
@@ -75,11 +79,17 @@ impl Cpu {
 
         let used = self.system.global_cpu_usage() as u8;
         let selected = self.auto_select_over.is_some_and(|o| used >= o);
+        let temp = if self.show_temperature {
+            crate::widgets::hwinfo::cpu_temperature().map(|t| format!(" {t:.0}°C"))
+        } else {
+            None
+        }
+        .unwrap_or_default();
 
         CpuOutput {
             label: match self.label_prefix {
-                LabelPrefix::Text | LabelPrefix::IconAndText => format!("CPU: {used}%"),
-                LabelPrefix::None | LabelPrefix::Icon => format!("{used}%"),
+                LabelPrefix::Text | LabelPrefix::IconAndText => format!("CPU: {used}%{temp}"),
+                LabelPrefix::None | LabelPrefix::Icon => format!("{used}%{temp}"),
             },
             selected,
         }
