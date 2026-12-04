@@ -153,6 +153,11 @@
                  ],
     "ignore_rules":  [
                          {
+                             "kind":  "Class",
+                             "id":  "(?i)^(CabinetWClass|ExploreWClass)$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
                              "kind":  "Exe",
                              "id":  "Playnite.DesktopApp.exe",
                              "matching_strategy":  "Equals"
