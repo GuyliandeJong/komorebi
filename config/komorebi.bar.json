@@ -1,0 +1,144 @@
+{
+    "$schema":  "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.bar.json",
+    "font_family":  "Cascadia Code",
+    "font_size":  13,
+    "height":  34,
+    "widget_spacing":  10,
+    "transparency_alpha":  0,
+    "margin":  {
+                   "top":  6,
+                   "bottom":  0,
+                   "left":  8,
+                   "right":  8
+               },
+    "monitor":  {
+                    "index":  2,
+                    "work_area_offset":  {
+                                             "left":  0,
+                                             "top":  46,
+                                             "right":  0,
+                                             "bottom":  46
+                                         }
+                },
+    "theme":  {
+                  "palette":  "Custom",
+                  "accent":  "Base0A",
+                  "colours":  {
+                                  "base_00":  "#191724",
+                                  "base_01":  "#1f1d2e",
+                                  "base_02":  "#26233a",
+                                  "base_03":  "#6e6a86",
+                                  "base_04":  "#908caa",
+                                  "base_05":  "#e0def4",
+                                  "base_06":  "#e0def4",
+                                  "base_07":  "#524f67",
+                                  "base_08":  "#eb6f92",
+                                  "base_09":  "#f6c177",
+                                  "base_0a":  "#ebbcba",
+                                  "base_0b":  "#31748f",
+                                  "base_0c":  "#9ccfd8",
+                                  "base_0d":  "#c4a7e7",
+                                  "base_0e":  "#f6c177",
+                                  "base_0f":  "#524f67"
+                              },
+                  "auto_select_fill":  "Base08",
+                  "auto_select_text":  "Base00"
+              },
+    "grouping":  {
+                     "kind":  "Widget",
+                     "rounding":  12,
+                     "transparency_alpha":  235
+                 },
+    "left_widgets":  [
+                         {
+                             "Applications":  {
+                                                  "enable":  true,
+                                                  "spacing":  8,
+                                                  "display":  "Icon",
+                                                  "items":  [
+                                                                {
+                                                                    "name":  "Brave",
+                                                                    "command":  "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+                                                                    "display":  "Icon"
+                                                                },
+                                                                {
+                                                                    "name":  "Discord",
+                                                                    "command":  "C:\\Users\\Dutchie_\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe",
+                                                                    "display":  "Icon",
+                                                                    "icon":  "C:\\Users\\Dutchie_\\AppData\\Local\\Discord\\app.ico"
+                                                                },
+                                                                {
+                                                                    "name":  "Playnite",
+                                                                    "command":  "C:\\Users\\Dutchie_\\AppData\\Local\\Playnite\\Playnite.DesktopApp.exe",
+                                                                    "display":  "Icon"
+                                                                }
+                                                            ]
+                                              }
+                         },
+                         {
+                             "Media":  {
+                                           "enable":  true,
+                                           "display":  "IconAndText",
+                                           "max_label_width":  300
+                                       }
+                         }
+                     ],
+    "center_widgets":  [
+                           {
+                               "Komorebi":  {
+                                                "focused_container":  {
+                                                                          "enable":  true,
+                                                                          "display":  "TextAndIconOnSelected"
+                                                                      }
+                                            }
+                           }
+                       ],
+    "right_widgets":  [
+                          {
+                              "Network":  {
+                                              "enable":  true,
+                                              "show_default_interface":  false,
+                                              "show_activity":  true,
+                                              "show_total_activity":  false,
+                                              "label_prefix":  "Icon"
+                                          }
+                          },
+                          {
+                              "Cpu":  {
+                                          "enable":  true,
+                                          "data_refresh_interval":  2,
+                                          "show_temperature":  true,
+                                          "auto_select_over":  80
+                                      }
+                          },
+                          {
+                              "Gpu":  {
+                                          "enable":  true,
+                                          "show_temperature":  true,
+                                          "auto_select_over":  80
+                                      }
+                          },
+                          {
+                              "Memory":  {
+                                             "enable":  true,
+                                             "data_refresh_interval":  2,
+                                             "auto_select_over":  85
+                                         }
+                          },
+                          {
+                              "Date":  {
+                                           "enable":  true,
+                                           "format":  {
+                                                          "Custom":  "%a %d %b"
+                                                      }
+                                       }
+                          },
+                          {
+                              "Time":  {
+                                           "enable":  true,
+                                           "format":  "TwentyFourHourWithoutSeconds"
+                                       }
+                          }
+                      ],
+    "max_label_width":  130
+}

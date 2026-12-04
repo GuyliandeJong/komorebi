@@ -1,0 +1,51 @@
+.shell powershell
+
+alt + shift + o : komorebic reload-configuration
+
+alt + q         : komorebic close
+alt + f         : komorebic toggle-monocle
+alt + v         : komorebic toggle-float
+alt + t         : komorebic flip-layout horizontal
+alt + shift + s : komorebic minimize
+alt + return    : komorebic promote
+
+# Give the focused window its whole half: tuck the two tiles below it behind it as a stack.
+# shortcut: assumes exactly two tiles below the focused one (focus down twice); with another count use alt+ctrl+shift+direction by hand.
+alt + g         : komorebic focus down; komorebic stack up; komorebic focus down; komorebic stack up; komorebic focus-stack-window 0
+# Same idea for side-by-side columns (the FaderDeck monitor): tuck the two columns to the right behind the focused one.
+# shortcut: assumes exactly two columns to the right of the focused one.
+alt + ctrl + g  : komorebic focus right; komorebic stack left; komorebic focus right; komorebic stack left; komorebic focus-stack-window 0
+alt + shift + g : komorebic unstack-all
+alt + n         : komorebic cycle-stack next
+alt + p         : komorebic cycle-stack previous
+alt + ctrl + shift + h : komorebic stack left
+alt + ctrl + shift + j : komorebic stack down
+alt + ctrl + shift + k : komorebic stack up
+alt + ctrl + shift + l : komorebic stack right
+
+alt + h : komorebic focus left
+alt + j : komorebic focus down
+alt + k : komorebic focus up
+alt + l : komorebic focus right
+
+alt + shift + h : komorebic move left
+alt + shift + j : komorebic move down
+alt + shift + k : komorebic move up
+alt + shift + l : komorebic move right
+
+alt + 1 : komorebic focus-workspace 0
+alt + 2 : komorebic focus-workspace 1
+alt + 3 : komorebic focus-workspace 2
+alt + 4 : komorebic focus-workspace 3
+alt + 5 : komorebic focus-workspace 4
+
+alt + shift + 1 : komorebic move-to-workspace 0
+alt + shift + 2 : komorebic move-to-workspace 1
+alt + shift + 3 : komorebic move-to-workspace 2
+alt + shift + 4 : komorebic move-to-workspace 3
+alt + shift + 5 : komorebic move-to-workspace 4
+
+alt + ctrl + h : komorebic resize-axis horizontal decrease
+alt + ctrl + l : komorebic resize-axis horizontal increase
+alt + ctrl + k : komorebic resize-axis vertical decrease
+alt + ctrl + j : komorebic resize-axis vertical increase

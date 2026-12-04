@@ -1,0 +1,329 @@
+{
+    "$schema":  "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+    "window_hiding_behaviour":  "Cloak",
+    "cross_monitor_move_behaviour":  "Insert",
+    "default_workspace_padding":  6,
+    "default_container_padding":  2,
+    "border":  true,
+    "border_width":  2,
+    "border_offset":  -1,
+    "display_index_preferences":  {
+        "0":  "AUS2722-5&3ad4a2d4&1&UID4353",
+        "1":  "AOC2702-5&3ad4a2d4&1&UID4355",
+        "2":  "RTKBC33-5&3ad4a2d4&1&UID4358",
+        "3":  "AOC2702-5&3ad4a2d4&1&UID4352"
+    },
+    "manage_rules":  [
+                         {
+                             "matching_strategy":  "Equals",
+                             "id":  "claude.exe",
+                             "kind":  "Exe"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "^HWiNFO.*Sensors Status",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "^MSI Afterburner .*hardware monitor$",
+                             "matching_strategy":  "Regex"
+                         },
+                         [
+                             {
+                                 "kind":  "Exe",
+                                 "id":  "Playnite.DesktopApp.exe",
+                                 "matching_strategy":  "Equals"
+                             },
+                             {
+                                 "kind":  "Title",
+                                 "id":  "Playnite",
+                                 "matching_strategy":  "Equals"
+                             }
+                         ],
+                         [
+                             {
+                                 "kind":  "Exe",
+                                 "id":  "Discord.exe",
+                                 "matching_strategy":  "Equals"
+                             },
+                             {
+                                 "kind":  "Title",
+                                 "id":  "- Discord$",
+                                 "matching_strategy":  "Regex"
+                             }
+                         ]
+                     ],
+    "layered_applications":  [
+                                 {
+                                     "matching_strategy":  "Equals",
+                                     "id":  "claude.exe",
+                                     "kind":  "Exe"
+                                 }
+                             ],
+    "tray_and_multi_window_applications":  [
+                                               {
+                                                   "matching_strategy":  "Equals",
+                                                   "id":  "Discord.exe",
+                                                   "kind":  "Exe"
+                                               }
+                                           ],
+    "monitors":  [
+                     {
+                         "workspaces":  [
+                                            {
+                                                "layout":  "BSP",
+                                                "name":  "1",
+                                                "workspace_rules":  [
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "Playnite.DesktopApp.exe",
+                                                                            "kind":  "Exe"
+                                                                        }
+                                                                    ]
+                                            }
+                                        ]
+                     },
+                     {
+                         "workspaces":  [
+                                            {
+                                                "layout":  "BSP",
+                                                "name":  "1",
+                                                "workspace_rules":  [
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "claude.exe",
+                                                                            "kind":  "Exe"
+                                                                        },
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "Discord.exe",
+                                                                            "kind":  "Exe"
+                                                                        }
+                                                                    ]
+                                            }
+                                        ]
+                     },
+                     {
+                         "workspaces":  [
+                                            {
+                                                "layout":  "Columns",
+                                                "name":  "1",
+                                                "workspace_rules":  [
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "FaderDeck.exe",
+                                                                            "kind":  "Exe"
+                                                                        },
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "HWiNFO64.exe",
+                                                                            "kind":  "Exe"
+                                                                        },
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "MSIAfterburner.exe",
+                                                                            "kind":  "Exe"
+                                                                        }
+                                                                    ],
+                                                "layout_options":  {
+                                                                       "column_ratios":  [
+                                                                                             0.51,
+                                                                                             0.29
+                                                                                         ]
+                                                                   }
+                                            }
+                                        ]
+                     },
+                     {
+                         "workspaces":  [
+                                            {
+                                                "layout":  "BSP",
+                                                "name":  "1",
+                                                "workspace_rules":  [
+                                                                        {
+                                                                            "matching_strategy":  "Equals",
+                                                                            "id":  "brave.exe",
+                                                                            "kind":  "Exe"
+                                                                        }
+                                                                    ]
+                                            }
+                                        ]
+                     }
+                 ],
+    "ignore_rules":  [
+                         {
+                             "kind":  "Exe",
+                             "id":  "Playnite.DesktopApp.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Class",
+                             "id":  "#32770",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Class",
+                             "id":  "(?i)^(NUIDialog|TaskDialog|#32768|tooltips_class32|Chrome_WidgetWin_0|Xaml_WindowedPopupClass|Windows\\.UI\\.Core\\.CoreWindow)$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)^(open|save|save as|confirm save as|save file|open file|properties|choose .*|select .*|browse for folder|print|error|warning|confirm .*|file download|windows security|user account control|are you sure.*|rename|delete .*|move .*|copy .*|extract .*|about .*)$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "(?i)^(Audacity|Overwatch|Twinkle Tray|Taskmgr|CalculatorApp|SystemSettings|regedit|mmc|steam|steamwebhelper|Overwolf.*|OverwolfBrowser|lghub.*|ProtonVPN.*|BongoCat|Focusrite.*|TextInputHost|msedge|msedgewebview2|mscopilot|ShellExperienceHost|SearchHost)\\.exe$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "(?i)signalrgb",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)signalrgb",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "SnippingTool.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "ScreenClippingHost.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "ScreenSketch.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "msiexec.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "(?i)(setup|install)",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)\\b(setup|installer|installation)\\b",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "Bitwarden",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "Bitwarden.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "PowerToys.PowerLauncher.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "PowerToys.QuickAccess.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "PowerToys.CmdPal.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "ms-teams.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "Notepad.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "Microsoft.CmdPal.UI.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "PowerToys",
+                             "matching_strategy":  "StartsWith"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "Warframe.x64.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "Warframe.exe",
+                             "matching_strategy":  "Equals"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "WFHelper ",
+                             "matching_strategy":  "StartsWith"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "Discord Overlay",
+                             "matching_strategy":  "StartsWith"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)overlay",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "(?i)overlay",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Class",
+                             "id":  "(?i)overlay",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Exe",
+                             "id":  "RTSS",
+                             "matching_strategy":  "StartsWith"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)rivatuner",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Class",
+                             "id":  "(?i)(rtss|rivatuner)",
+                             "matching_strategy":  "Regex"
+                         }
+                     ],
+    "bar_configurations":  [
+                               "C:\\Users\\Dutchie_\\komorebi.bar.json"
+                           ],
+    "border_style":  "Rounded",
+    "border_colours":  {
+                           "single":  "#c4a7e7",
+                           "stack":  "#9ccfd8",
+                           "monocle":  "#f6c177",
+                           "floating":  "#eb6f92",
+                           "unfocused":  "#403d52",
+                           "unfocused_locked":  "#524f67"
+                       },
+    "mouse_follows_focus":  false
+}
