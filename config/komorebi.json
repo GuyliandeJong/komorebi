@@ -153,6 +153,16 @@
                  ],
     "ignore_rules":  [
                          {
+                             "kind":  "Title",
+                             "id":  "(?i)^bitwarden[^-]*$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
+                             "kind":  "Title",
+                             "id":  "(?i)^(Calculator|Rekenmachine)$",
+                             "matching_strategy":  "Regex"
+                         },
+                         {
                              "kind":  "Class",
                              "id":  "(?i)^(CabinetWClass|ExploreWClass)$",
                              "matching_strategy":  "Regex"
@@ -179,7 +189,7 @@
                          },
                          {
                              "kind":  "Exe",
-                             "id":  "(?i)^(Audacity|Overwatch|Twinkle Tray|Taskmgr|CalculatorApp|SystemSettings|regedit|mmc|steam|steamwebhelper|Overwolf.*|OverwolfBrowser|lghub.*|ProtonVPN.*|BongoCat|Focusrite.*|TextInputHost|msedge|msedgewebview2|mscopilot|ShellExperienceHost|SearchHost)\\.exe$",
+                             "id":  "(?i)^(Audacity|nvcplui|NVIDIA.*|Overwatch|Twinkle Tray|Taskmgr|CalculatorApp|SystemSettings|regedit|mmc|steam|steamwebhelper|Overwolf.*|OverwolfBrowser|lghub.*|ProtonVPN.*|BongoCat|Focusrite.*|TextInputHost|msedge|msedgewebview2|mscopilot|ShellExperienceHost|SearchHost)\\.exe$",
                              "matching_strategy":  "Regex"
                          },
                          {
