@@ -70,6 +70,7 @@ function Get-Win($name) {
 $t0 = Get-Date; $last = $t0
 while (-not (Get-Win 'FaderDeck') -and ((Get-Date) - $t0).TotalSeconds -lt 150) {
   if (((Get-Date) - $last).TotalSeconds -ge 30 -or $last -eq $t0 -and ((Get-Date) - $t0).TotalSeconds -ge 20) { explorer.exe $fd; $last = Get-Date; "launched faderdeck again" | Out-File $log -Append }
+  [void](Get-Win 'brave')   # Brave opens minimized during this wait; Get-Win restores it so it tiles right away instead of after FaderDeck is up
   Start-Sleep 3
 }
 
@@ -94,6 +95,17 @@ function Move-Leftmost($name, $minX, $maxX) {
   }
 }
 Move-Leftmost 'claude' -2500 -1000
+
+# Brave starts from the Startup folder at its own pace and often opens minimized after the one-off restore above; a minimized window can't be tiled.
+# Wait (up to 90s) until it has a visible, non-minimized window; Get-Win restores a minimized one as it checks.
+# shortcut: 90s is a guess at the slowest login; Brave is the only app watched (Discord/Claude are handled by hand).
+$t1 = Get-Date
+do {
+  $missing = @('brave') | Where-Object { -not (Get-Win $_) }
+  if ($missing) { Start-Sleep 5 }
+} while ($missing -and ((Get-Date) - $t1).TotalSeconds -lt 90)
+"late restore wait: missing=[$($missing -join ',')] after $([int]((Get-Date) - $t1).TotalSeconds)s" | Out-File $log -Append
+Start-Sleep 3
 
 # HWiNFO's sensors window (a dialog, Process.MainWindowHandle is 0) is sometimes left untiled at its saved position over the bar. Adopt it, then put it between FaderDeck and Afterburner.
 Add-Type @"
